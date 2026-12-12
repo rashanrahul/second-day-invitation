@@ -1,0 +1,522 @@
+
+.royal-container {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at center, #7c101d 0%, #390710 55%, #160207 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+  color: white;
+  padding: clamp(24px, 4vh, 40px) clamp(12px, 3vw, 24px);
+  isolation: isolate;
+}
+
+.royal-container.is-open {
+  justify-content: center;
+}
+
+.royal-glow {
+  pointer-events: none;
+  position: absolute;
+  width: min(500px, 90vw);
+  height: min(500px, 90vw);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 220, 160, 0.22), transparent 70%);
+  filter: blur(30px);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.welcome-text {
+  text-align: center;
+  z-index: 2;
+  margin-bottom: 30px;
+  padding: 0 10px;
+}
+
+.welcome-text p,
+.bottom-text {
+  color: #e9c98c;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.welcome-text h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 6vw, 60px);
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.welcome-text span {
+  color: #f4e8df;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.door-scene {
+  width: min(90vw, 520px);
+  height: clamp(420px, 70svh, 650px);
+  perspective: 1250px;
+  z-index: 2;
+  transform-style: preserve-3d;
+}
+
+.door-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  border: clamp(4px, 1vw, 7px) solid #c49a55;
+  outline: 2px solid #f1d79e;
+  outline-offset: 5px;
+  background: #3a0710;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 28px rgba(220, 178, 94, 0.2),
+    inset 0 0 0 2px rgba(255, 238, 195, 0.5);
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background:
+    linear-gradient(90deg, rgba(255, 227, 164, 0.18), transparent 16%, transparent 84%, rgba(0, 0, 0, 0.28)),
+    linear-gradient(135deg, #8f1725 0%, #5b0917 48%, #390510 100%);
+  border: 5px solid #d5b16e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  z-index: 3;
+  backface-visibility: hidden;
+  will-change: transform;
+  box-shadow:
+    inset 0 0 24px rgba(255, 218, 146, 0.12),
+    inset 0 0 0 2px rgba(255, 232, 183, 0.12);
+}
+
+.door::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(241, 215, 158, 0.72);
+  box-shadow: inset 0 0 18px rgba(241, 215, 158, 0.1);
+  pointer-events: none;
+  transform: translateZ(2px);
+}
+
+.door::after {
+  content: "";
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(241, 215, 158, 0.75) 18%,
+    rgba(241, 215, 158, 0.75) 82%,
+    transparent
+  );
+  pointer-events: none;
+  transform: translateZ(4px);
+}
+
+.door-left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.door-left::after {
+  right: 16%;
+}
+
+.door-right {
+  right: 0;
+  transform-origin: right center;
+  background:
+    linear-gradient(270deg, rgba(255, 227, 164, 0.18), transparent 16%, transparent 84%, rgba(0, 0, 0, 0.28)),
+    linear-gradient(225deg, #8f1725 0%, #5b0917 48%, #390510 100%);
+}
+
+.door-right::after {
+  left: 16%;
+}
+
+.door-decoration {
+  position: relative;
+  width: 75%;
+  height: 85%;
+  border: 2px solid #c69b57;
+  outline: 1px solid #d9bd8c;
+  outline-offset: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  color: #f0d18b;
+  font-size: 35px;
+  transform: translateZ(10px);
+  box-shadow: inset 0 0 18px rgba(241, 215, 158, 0.12);
+}
+
+.door-line {
+  width: 70%;
+  height: 2px;
+  background: #d7b16e;
+}
+
+.door-handle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff0bb, #9a6b2c);
+  box-shadow: 0 0 8px #c69b57;
+  transform: translateZ(18px);
+}
+
+.door-right .door-handle {
+  left: 10px;
+  right: auto;
+}
+
+.inside-light {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 220, 150, 0.95) 0%,
+      rgba(180, 90, 50, 0.74) 34%,
+      rgba(50, 5, 16, 0.98) 100%
+    ),
+    linear-gradient(180deg, #711522, #26030b);
+  box-shadow: inset 0 0 65px rgba(255, 215, 150, 0.55);
+  transform-style: preserve-3d;
+}
+
+.inside-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 47%, rgba(255, 237, 191, 0.3) 50%, transparent 53%),
+    radial-gradient(ellipse at 50% 20%, rgba(255, 246, 210, 0.62), transparent 52%);
+  pointer-events: none;
+  z-index: 0;
+  animation: warmGlow 8s ease-in-out infinite alternate;
+}
+
+.invitation-scroll {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 8px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #b68a4e transparent;
+  perspective: 1400px;
+  perspective-origin: center top;
+}
+
+.couple-entrance {
+  position: relative;
+  flex: 0 0 clamp(175px, 30vh, 230px);
+  width: 100%;
+  overflow: hidden;
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.couple-figure {
+  position: absolute;
+  bottom: 0;
+  width: 38%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 10px 20px rgba(25, 4, 6, 0.35));
+  will-change: transform;
+}
+
+.couple-bride {
+  left: 12%;
+}
+
+.couple-groom {
+  right: 12%;
+}
+
+.inside-invitation {
+  position: relative;
+  width: min(100%, 520px);
+  z-index: 1;
+  transform-style: preserve-3d;
+  transform-origin: center top;
+}
+
+.open-button {
+  z-index: 4;
+  width: min(100%, 320px);
+  margin-top: 45px;
+  padding: 16px 35px;
+  background: linear-gradient(135deg, #f5dfae, #b98a43);
+  color: #390710;
+  border: 1px solid #fff0c9;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+}
+
+.open-button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.bottom-text {
+  z-index: 2;
+  text-align: center;
+  margin-top: 35px;
+  line-height: 1.8;
+}
+
+.company-footer {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  color: #e9c98c;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+.company-footer a {
+  color: #f4e8df;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.company-footer a:hover {
+  color: #f5dfae;
+  text-decoration: underline;
+}
+
+/* Royal Effects */
+
+.royal-effects {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.rose-petal {
+  position: absolute;
+  top: 0;
+  color: #fffafa;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  will-change: transform;
+}
+
+.gold-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: #e7c77e;
+  box-shadow:
+    0 0 6px #e7c77e,
+    0 0 12px rgba(231, 199, 126, 0.7);
+  will-change: transform, opacity;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .door-scene {
+    width: min(88vw, 520px);
+    height: clamp(460px, 68svh, 620px);
+    perspective: 1000px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .royal-container {
+    min-height: 100svh;
+    justify-content: flex-start;
+    padding: 28px 12px 25px;
+  }
+
+  .royal-container.is-open {
+    padding-bottom: 35px;
+  }
+
+  .welcome-text {
+    margin-bottom: 25px;
+  }
+
+  .welcome-text p,
+  .bottom-text {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .welcome-text h1 {
+    font-size: clamp(32px, 9vw, 45px);
+  }
+
+  .door-scene {
+    width: 90vw;
+    height: clamp(420px, 68svh, 570px);
+    perspective: 900px;
+  }
+
+  .couple-figure {
+    width: 40%;
+  }
+
+  .door-frame {
+    border-width: 5px;
+  }
+
+  .door {
+    border-width: 3px;
+  }
+
+  .door-decoration {
+    width: 72%;
+    height: 82%;
+    font-size: 24px;
+    outline-offset: 3px;
+  }
+
+  .door-handle {
+    width: 10px;
+    height: 10px;
+    right: 6px;
+  }
+
+  .door-right .door-handle {
+    left: 6px;
+  }
+
+  .open-button {
+    margin-top: 35px;
+    padding: 15px 25px;
+    font-size: 11px;
+  }
+
+  .bottom-text {
+    margin-top: 25px;
+  }
+
+  .company-footer {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+  .door-scene {
+    width: 88vw;
+    height: clamp(400px, 68svh, 500px);
+  }
+
+  .welcome-text {
+    margin-bottom: 20px;
+  }
+
+  .open-button {
+    padding: 13px 20px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .royal-container,
+  .royal-container.is-open {
+    justify-content: flex-start;
+    padding: 14px 12px 20px;
+  }
+
+  .welcome-text {
+    margin-bottom: 14px;
+  }
+
+  .welcome-text h1 {
+    font-size: clamp(24px, 5vh, 36px);
+    margin: 6px 0;
+  }
+
+  .door-scene {
+    width: min(60vw, 500px);
+    height: clamp(300px, 76svh, 420px);
+    perspective: 850px;
+  }
+
+  .couple-entrance {
+    flex-basis: 155px;
+  }
+
+  .open-button {
+    margin-top: 16px;
+    padding: 11px 22px;
+  }
+
+  .bottom-text {
+    margin-top: 14px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .rose-petal,
+  .gold-particle,
+  .inside-light::before {
+    animation: none;
+  }
+}
+
+@keyframes warmGlow {
+  from {
+    opacity: 0.65;
+    background-position: 0 0, 50% 20%;
+  }
+  to {
+    opacity: 1;
+    background-position: 0 0, 50% 30%;
+  }
+}

@@ -1,0 +1,67 @@
+
+.countdown-section {
+  margin: 30px auto 20px;
+  text-align: center;
+  color: #641321;
+}
+
+.countdown-heading {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #9c713d;
+}
+
+.countdown-section h2 {
+  margin: 10px 0 20px;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 25px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 340px;
+  margin: auto;
+  perspective: 700px;
+  transform-style: preserve-3d;
+}
+
+.countdown-item {
+  padding: 12px 5px;
+  background: #741727;
+  color: #fff;
+  border: 1px solid #c49a57;
+  box-shadow: 0 5px 12px rgba(67, 10, 22, 0.14);
+  transform: translateZ(5px);
+}
+
+.countdown-number {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  color: #f5dfae;
+}
+
+.countdown-item span {
+  display: block;
+  margin-top: 6px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 400px) {
+  .countdown-grid {
+    gap: 5px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .countdown-item {
+      transform: none;
+    }
+  }
+
+  .countdown-number {
+    font-size: 20px;
+  }
+}

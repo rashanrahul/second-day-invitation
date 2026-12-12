@@ -1,0 +1,57 @@
+
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 12px 18px;
+  border: 1px solid #d6b66d;
+  border-radius: 30px;
+
+  background: linear-gradient(135deg, #5b0914, #26030a);
+  color: #f5d990;
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  transition: all 0.3s ease;
+}
+
+.music-toggle:hover:not(:disabled) {
+  background: linear-gradient(135deg, #8b1424, #4a0710);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(214, 182, 109, 0.3);
+}
+
+.music-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.music-toggle:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 600px) {
+  .music-toggle {
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .music-toggle span {
+    display: none;
+  }
+}
