@@ -11,6 +11,7 @@ import BackgroundMusic from "./components/BackgroundMusic";
 function App() {
   const [isOpen, setIsOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const doorTransitionDuration = prefersReducedMotion ? 0.15 : 5.2;
 
   return (
     <main className={`royal-container${isOpen ? " is-open" : ""}`}>
@@ -52,8 +53,8 @@ function App() {
               z: isOpen ? -40 : 0,
             }}
             transition={{
-              duration: prefersReducedMotion ? 0.15 : 2.2,
-              ease: [0.7, 0, 0.3, 1],
+              duration: doorTransitionDuration,
+              ease: [0.65, 0, 0.35, 1],
             }}
           >
             <div className="door-decoration">
@@ -72,8 +73,8 @@ function App() {
               z: isOpen ? -40 : 0,
             }}
             transition={{
-              duration: prefersReducedMotion ? 0.15 : 2.2,
-              ease: [0.7, 0, 0.3, 1],
+              duration: doorTransitionDuration,
+              ease: [0.65, 0, 0.35, 1],
             }}
           >
             <div className="door-decoration">
@@ -142,7 +143,7 @@ function App() {
                     exit={{ opacity: 0, y: 12, rotateX: 8, z: -24 }}
                     transition={{
                       duration: prefersReducedMotion ? 0.15 : 0.8,
-                      delay: prefersReducedMotion ? 0 : 1.8,
+                      delay: prefersReducedMotion ? 0 : 3.5,
                     }}
                   >
                     <InvitationPage isOpen={isOpen} />
