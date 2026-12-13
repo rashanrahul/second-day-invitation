@@ -15,6 +15,9 @@
   color: white;
   padding: clamp(24px, 4vh, 40px) clamp(12px, 3vw, 24px);
   isolation: isolate;
+  padding-left: max(clamp(12px, 3vw, 24px), env(safe-area-inset-left));
+  padding-right: max(clamp(12px, 3vw, 24px), env(safe-area-inset-right));
+  padding-bottom: max(clamp(24px, 4vh, 40px), env(safe-area-inset-bottom));
 }
 
 .royal-container.is-open {
@@ -292,6 +295,7 @@
   cursor: pointer;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
   border-radius: 3px;
+  min-height: 48px;
 }
 
 .open-button:focus-visible {

@@ -87,7 +87,9 @@ function BackgroundMusic({ isOpen }) {
 
       <button
         className="music-toggle"
+        type="button"
         onClick={toggleMusic}
+        aria-pressed={musicIsOn}
         aria-label={
           showPlaybackError
             ? "Wedding music failed to play. Tap to retry."

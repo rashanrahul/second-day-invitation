@@ -66,15 +66,19 @@ lang={language === "si" ? "si" : "en"}
         {/* Language Switcher */}
         <div className="language-switcher">
           <button
+            type="button"
             className={language === "si" ? "active" : ""}
             onClick={() => setLanguage("si")}
+            aria-pressed={language === "si"}
           >
             සිංහල
           </button>
 
           <button
+            type="button"
             className={language === "en" ? "active" : ""}
             onClick={() => setLanguage("en")}
+            aria-pressed={language === "en"}
           >
             English
           </button>

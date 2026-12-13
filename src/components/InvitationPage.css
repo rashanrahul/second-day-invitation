@@ -166,6 +166,7 @@
   font-weight: bold;
   transition: all 0.35s ease;
   border-radius: 3px;
+  min-height: 44px;
 }
 
 .map-button {
@@ -193,6 +194,8 @@
 }
 
 .language-switcher button {
+  min-height: 44px;
+  min-width: 96px;
   padding: 8px 20px;
   border: 1px solid #b58b45;
   border-radius: 25px;

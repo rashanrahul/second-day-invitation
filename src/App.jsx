@@ -43,7 +43,7 @@ function App() {
         )}
       </AnimatePresence>
 
-      <div className="door-scene">
+      <div className="door-scene" id="invitation-door">
         <div className="door-frame">
           <motion.div
             className="door door-left"
@@ -157,7 +157,10 @@ function App() {
 
       <motion.button
         className="open-button"
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-controls="invitation-door"
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
       >
