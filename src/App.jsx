@@ -8,13 +8,19 @@ import brideImage from "./assets/bride.png";
 import groomImage from "./assets/groom.png";
 import BackgroundMusic from "./components/BackgroundMusic";
 
+const isIOSDevice =
+  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
 function App() {
   const [isOpen, setIsOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  const doorTransitionDuration = prefersReducedMotion ? 0.15 : 5.2;
+  const doorTransitionDuration = prefersReducedMotion ? 0.15 : isIOSDevice ? 1.2 : 5.2;
 
   return (
-    <main className={`royal-container${isOpen ? " is-open" : ""}`}>
+    <main
+      className={`royal-container${isOpen ? " is-open" : ""}${isIOSDevice ? " ios-device" : ""}`}
+    >
       <RoyalEffects isOpen={isOpen} />
       <BackgroundMusic isOpen={isOpen} />
 
@@ -94,12 +100,14 @@ function App() {
                   opacity: isOpen ? 1 : 0,
                   scale: isOpen ? 1 : 0.72,
                   y: isOpen ? 0 : "12%",
-                  z: isOpen ? 24 : -70,
-                  rotateX: isOpen ? 0 : 8,
+                  ...(isIOSDevice ? {} : {
+                    z: isOpen ? 24 : -70,
+                    rotateX: isOpen ? 0 : 8,
+                  }),
                 }}
                 transition={{
-                  duration: prefersReducedMotion ? 0.15 : 2.6,
-                  delay: prefersReducedMotion ? 0 : isOpen ? 0.65 : 0,
+                  duration: prefersReducedMotion ? 0.15 : isIOSDevice ? 0.6 : 2.6,
+                  delay: prefersReducedMotion ? 0 : isIOSDevice ? 0.1 : isOpen ? 0.65 : 0,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
@@ -138,12 +146,24 @@ function App() {
                 {isOpen && (
                   <motion.div
                     className="inside-invitation"
-                    initial={{ opacity: 0, y: 20, rotateX: 12, z: -60 }}
-                    animate={{ opacity: 1, y: 0, rotateX: 0, z: 24 }}
-                    exit={{ opacity: 0, y: 12, rotateX: 8, z: -24 }}
+                    initial={
+                      isIOSDevice
+                        ? { opacity: 0, y: 12 }
+                        : { opacity: 0, y: 20, rotateX: 12, z: -60 }
+                    }
+                    animate={
+                      isIOSDevice
+                        ? { opacity: 1, y: 0 }
+                        : { opacity: 1, y: 0, rotateX: 0, z: 24 }
+                    }
+                    exit={
+                      isIOSDevice
+                        ? { opacity: 0, y: 12 }
+                        : { opacity: 0, y: 12, rotateX: 8, z: -24 }
+                    }
                     transition={{
-                      duration: prefersReducedMotion ? 0.15 : 0.8,
-                      delay: prefersReducedMotion ? 0 : 3.5,
+                      duration: prefersReducedMotion ? 0.15 : isIOSDevice ? 0.45 : 0.8,
+                      delay: prefersReducedMotion ? 0 : isIOSDevice ? 0.45 : 3.5,
                     }}
                   >
                     <InvitationPage isOpen={isOpen} />

@@ -2,6 +2,7 @@
 .royal-container {
   min-height: 100vh;
   min-height: 100svh;
+  min-height: 100dvh;
   width: 100%;
   background:
     radial-gradient(ellipse at center, #7c101d 0%, #390710 55%, #160207 100%);
@@ -240,6 +241,7 @@
   padding: 8px 8px 14px;
   scrollbar-width: thin;
   scrollbar-color: #b68a4e transparent;
+  -webkit-overflow-scrolling: touch;
   perspective: 1400px;
   perspective-origin: center top;
 }
@@ -275,10 +277,27 @@
 
 .inside-invitation {
   position: relative;
+  flex: 0 0 auto;
   width: min(100%, 520px);
   z-index: 1;
   transform-style: preserve-3d;
   transform-origin: center top;
+}
+
+.ios-device .door-scene,
+.ios-device .door-frame,
+.ios-device .inside-light,
+.ios-device .invitation-scroll,
+.ios-device .couple-entrance,
+.ios-device .inside-invitation,
+.ios-device .invitation-card,
+.ios-device .invitation-border {
+  transform-style: flat;
+  perspective: none;
+}
+
+.ios-device .invitation-border {
+  animation: cardGlow 4s ease-in-out infinite;
 }
 
 .open-button {
