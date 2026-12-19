@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./Countdown.css";
 
-const weddingDate = new Date("2027-01-29T18:00:00+05:30").getTime();
+const weddingDate = new Date("2027-05-02T18:00:00+05:30").getTime();
 
 function Countdown({ language = "en" }) {
   const calculateTime = () => {
