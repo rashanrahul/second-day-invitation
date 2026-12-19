@@ -91,9 +91,9 @@ lang={language === "si" ? "si" : "en"}
         <p className="invitation-message">{content.message}</p>
 
         <div className="couple-names">
-          <h2>Gayan</h2>
+          <h2>Goshitha</h2>
           <span>&</span>
-          <h2>Sasara</h2>
+          <h2>Shasikala</h2>
         </div>
 
         <div className="invitation-divider">
@@ -102,7 +102,7 @@ lang={language === "si" ? "si" : "en"}
 
         <div className="event-details">
           <h3>{content.day}</h3>
-          <h2>02 May 2027</h2>
+          <h2>29 January 2027</h2>
           <p>6:00 PM onwards</p>
         </div>
 
